@@ -20,6 +20,16 @@
         <a href="#" class="logo">
             <img src="assets/logo.png" alt="Goods Panda Logo">
         </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+            <a href="#hero">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#shoes">Shoes</a>
+            <a href="#backpack">Backpack</a>
+        </nav>
+        <a class="cart-btn" href="carts.html" aria-label="Go to cart">
+            Cart
+            <span class="cart-count" aria-live="polite">0</span>
+        </a>
         <button class="menu-toggle" aria-label="Toggle menu">
             <img src="assets/menu-bar.png" alt="Menu Icon">
         </button>
@@ -27,7 +37,7 @@
 
     <main>
         <!-- Hero Section -->
-        <section class="hero container bg-light-pink rounded">
+        <section id="hero" class="hero container bg-light-pink rounded">
             <div class="hero-content">
                 <h1 class="hero-title">Mi LED TV 4A Pro 32</h1>
                 <p class="hero-desc">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit
@@ -41,26 +51,27 @@
         </section>
 
         <!-- Category Section -->
-        <section class="categories container">
+        <section id="categories" class="categories container">
             <h2 class="section-title">Categories</h2>
             <div class="category-grid">
-                <div class="category-card bg-orange">
+                <button class="category-card bg-orange" type="button" data-filter="watch" aria-pressed="false">
                     <h3 class="category-name">Watch</h3>
                     <img src="assets/category-watch.png" alt="Watch">
-                </div>
-                <div class="category-card bg-pink">
+                </button>
+                <button class="category-card bg-pink" type="button" data-filter="backpack" aria-pressed="false">
                     <h3 class="category-name">Bag</h3>
                     <img src="assets/category-bag.png" alt="Bag">
-                </div>
-                <div class="category-card bg-blue">
+                </button>
+                <button class="category-card bg-blue" type="button" data-filter="shoes" aria-pressed="false">
                     <h3 class="category-name">Shoes</h3>
                     <img src="assets/category-shoe.png" alt="Shoes">
-                </div>
+                </button>
             </div>
+            <p class="filter-status" aria-live="polite">Showing all products</p>
         </section>
 
         <!-- Shoes Section -->
-        <section class="shoes container">
+        <section id="shoes" class="shoes container" data-category="shoes">
             <h2 class="section-title">Shoes</h2>
             <div class="product-grid">
                 <!-- Shoe 1 -->
@@ -70,7 +81,7 @@
                         <h3 class="product-title">Reebok Dart Men's Shoes</h3>
                         <p class="product-desc">Amet minim mollit non deserunt ullamco est sit.</p>
                         <h4 class="product-price">$120</h4>
-                        <button class="btn btn-dark">Buy Now ➜</button>
+                        <button class="btn btn-dark buy-btn" type="button">Buy Now ➜</button>
                     </div>
                 </div>
                 <!-- Shoe 2 -->
@@ -80,7 +91,7 @@
                         <h3 class="product-title">Reebok Pump</h3>
                         <p class="product-desc">Amet minim mollit non deserunt ullamco est sit.</p>
                         <h4 class="product-price">$320</h4>
-                        <button class="btn btn-dark">Buy Now ➜</button>
+                        <button class="btn btn-dark buy-btn" type="button">Buy Now ➜</button>
                     </div>
                 </div>
                 <!-- Shoe 3 -->
@@ -90,14 +101,14 @@
                         <h3 class="product-title">Reebok All Terrain</h3>
                         <p class="product-desc">Amet minim mollit non deserunt ullamco est sit.</p>
                         <h4 class="product-price">$250</h4>
-                        <button class="btn btn-dark">Buy Now ➜</button>
+                        <button class="btn btn-dark buy-btn" type="button">Buy Now ➜</button>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Backpack Section -->
-        <section class="backpack container">
+        <section id="backpack" class="backpack container" data-category="backpack">
             <h2 class="section-title">Backpack</h2>
             <div class="product-grid">
                 <!-- Bag 1 -->
@@ -107,7 +118,7 @@
                         <h3 class="product-title">Red Laltu Bag</h3>
                         <p class="product-desc">Amet minim mollit non deserunt ullamco est sit.</p>
                         <h4 class="product-price">$120</h4>
-                        <button class="btn btn-dark">Buy Now ➜</button>
+                        <button class="btn btn-dark buy-btn" type="button">Buy Now ➜</button>
                     </div>
                 </div>
                 <!-- Bag 2 -->
@@ -117,7 +128,7 @@
                         <h3 class="product-title">Blue Niltu Bag</h3>
                         <p class="product-desc">Amet minim mollit non deserunt ullamco est sit.</p>
                         <h4 class="product-price">$320</h4>
-                        <button class="btn btn-dark">Buy Now ➜</button>
+                        <button class="btn btn-dark buy-btn" type="button">Buy Now ➜</button>
                     </div>
                 </div>
                 <!-- Bag 3 -->
@@ -127,7 +138,7 @@
                         <h3 class="product-title">Black Kaltu Bag</h3>
                         <p class="product-desc">Amet minim mollit non deserunt ullamco est sit.</p>
                         <h4 class="product-price">$169</h4>
-                        <button class="btn btn-dark">Buy Now ➜</button>
+                        <button class="btn btn-dark buy-btn" type="button">Buy Now ➜</button>
                     </div>
                 </div>
             </div>
@@ -143,8 +154,13 @@
                 <input type="email" placeholder="Enter your email" required aria-label="Email address">
                 <button type="submit" class="btn btn-primary">Send</button>
             </form>
+            <p class="newsletter-message" aria-live="polite"></p>
         </div>
     </section>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
 
 </body>
 
