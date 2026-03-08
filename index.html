@@ -15,12 +15,23 @@
 
 <body>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <!-- Header Section -->
     <header class="header container">
         <a href="#" class="logo">
             <img src="assets/logo.png" alt="Goods Panda Logo">
         </a>
-        <button class="menu-toggle" aria-label="Toggle menu">
+        <nav class="nav" id="nav">
+            <ul class="nav-list">
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#shoes">Shoes</a></li>
+                <li><a href="#backpack">Backpack</a></li>
+                <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
             <img src="assets/menu-bar.png" alt="Menu Icon">
         </button>
     </header>
@@ -41,7 +52,7 @@
         </section>
 
         <!-- Category Section -->
-        <section class="categories container">
+        <section class="categories container" id="categories">
             <h2 class="section-title">Categories</h2>
             <div class="category-grid">
                 <div class="category-card bg-orange">
@@ -60,7 +71,7 @@
         </section>
 
         <!-- Shoes Section -->
-        <section class="shoes container">
+        <section class="shoes container" id="shoes">
             <h2 class="section-title">Shoes</h2>
             <div class="product-grid">
                 <!-- Shoe 1 -->
@@ -97,7 +108,7 @@
         </section>
 
         <!-- Backpack Section -->
-        <section class="backpack container">
+        <section class="backpack container" id="backpack">
             <h2 class="section-title">Backpack</h2>
             <div class="product-grid">
                 <!-- Bag 1 -->
@@ -135,7 +146,7 @@
     </main>
 
     <!-- Newsletter Section -->
-    <section class="newsletter bg-light-pink rounded container">
+    <section class="newsletter bg-light-pink rounded container" id="newsletter">
         <div class="newsletter-content">
             <h2>LET'S STAY IN TOUCH</h2>
             <p>Get updates on sales specials and more</p>
@@ -145,7 +156,7 @@
             </form>
         </div>
     </section>
-
+    <script src="app.js"></script>
 </body>
 
 </html>
